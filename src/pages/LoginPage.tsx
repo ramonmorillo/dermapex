@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, MouseEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ErrorState } from '../components/common/ErrorState';
@@ -44,6 +44,27 @@ const PRIORITIES = [
   ['Nivel 2', '18 – 30 puntos', 'Seguimiento reforzado'],
   ['Nivel 3', '≤ 17 puntos', 'Seguimiento estándar protocolizado'],
 ] as const;
+
+// La app usa HashRouter: un <a href="#acceso"> cambia el hash a "#acceso", el router lo toma por la ruta
+// "/acceso", cae en "*" → "/login" y la página vuelve arriba sin llegar a la sección (el botón «Acceso
+// profesional» parecía no hacer nada). Las anclas internas se resuelven desplazando a la sección.
+function handleInPageAnchor(event: MouseEvent<HTMLElement>) {
+  const anchor = (event.target as HTMLElement).closest('a');
+  const href = anchor?.getAttribute('href');
+  if (!href || !href.startsWith('#') || href.startsWith('#/') || href.length < 2) {
+    return;
+  }
+  const section = document.getElementById(href.slice(1));
+  if (!section) {
+    return;
+  }
+  event.preventDefault();
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (section.tabIndex < 0) {
+    section.setAttribute('tabindex', '-1');
+  }
+  section.focus({ preventScroll: true });
+}
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -131,7 +152,7 @@ export function LoginPage() {
   const approvalDate = getEthicsApprovalDateLabel();
 
   return (
-    <div className="public-page">
+    <div className="public-page" onClick={handleInPageAnchor}>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <header className="public-header">
         <div className="public-container public-nav">
