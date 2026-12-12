@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DERMAPEX · Manual de usuario</title>
+<meta name="claude:search" content="Manual de usuario de la aplicación web DERMAPEX, para el estudio multicéntrico de atención farmacéutica CMO-MAPEX en dermatitis atópica. Explica paso a paso el acceso, el alta de pacientes, las visitas, la estratificación CMO, la medicación, las intervenciones, los cuestionarios, los informes, la agenda y la exportación. Página de guía con índice lateral, preparada para imprimir.">
+<style>
+:root{--ink:#10303a;--mut:#51666e;--acc:#0e5a70;--bg:#f2f5f7;--card:#fff;--line:#d9e2e6;--warn:#fbf1e1;--warnb:#e2c58b;--info:#e8f3f6;--ok:#e6f3ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:#fff;font-size:14px}
+nav.toc b{display:block;font-size:13px;letter-spacing:.08em;color:var(--acc);margin-bottom:10px}
+nav.toc a{display:block;padding:4px 0;color:var(--ink);text-decoration:none}
+nav.toc a:hover{color:var(--acc);text-decoration:underline}
+main{padding:32px 40px 60px;min-width:0}
+header.cover{background:var(--acc);color:#fff;border-radius:14px;padding:28px 32px;margin-bottom:28px}
+header.cover h1{margin:0 0 6px;font-size:30px}
+header.cover p{margin:2px 0;opacity:.92}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 28px;margin-bottom:20px}
+h2{margin:0 0 12px;font-size:23px;color:var(--acc)}
+h3{margin:20px 0 6px;font-size:17px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.box{border-radius:8px;padding:10px 14px;margin:12px 0;border:1px solid var(--line)}
+.warn{background:var(--warn);border-color:var(--warnb)}
+.info{background:var(--info)}
+.ok{background:var(--ok)}
+.box b:first-child{display:block;margin-bottom:2px}
+code,kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:27px;height:27px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;line-height:27px;font-size:14px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--info);border:1px solid var(--line)}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
+@media print{nav.toc{display:none}.wrap{display:block}body{background:#fff}section{break-inside:avoid-page;border:0;padding:8px 0}header.cover{color:#000;background:#fff;border:2px solid var(--acc)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+<b>ÍNDICE</b>
+<a href="#s1">1. Qué es DERMAPEX</a>
+<a href="#s2">2. Acceso y contraseña</a>
+<a href="#s3">3. Mapa de la aplicación</a>
+<a href="#s4">4. Flujo de trabajo resumido</a>
+<a href="#s5">5. Alta de paciente</a>
+<a href="#s6">6. Ficha del paciente</a>
+<a href="#s7">7. Visitas</a>
+<a href="#s8">8. Estratificación CMO</a>
+<a href="#s9">9. Medicación</a>
+<a href="#s10">10. Intervenciones</a>
+<a href="#s11">11. Cuestionarios</a>
+<a href="#s12">12. Documentos</a>
+<a href="#s13">13. Informes PDF</a>
+<a href="#s14">14. Agenda</a>
+<a href="#s15">15. Dashboard</a>
+<a href="#s16">16. Exportación</a>
+<a href="#s17">17. Coordinación</a>
+<a href="#s18">18. Protección de datos</a>
+<a href="#s19">19. Problemas frecuentes</a>
+<a href="#s20">20. Aspectos pendientes</a>
+</nav>
+<main>
+<header class="cover">
+<h1>DERMAPEX · Manual de usuario</h1>
+<p>Modelo CMO-MAPEX en dermatitis atópica · Estudio prospectivo multicéntrico</p>
+<p>Dirigido a investigadores de los centros participantes y a coordinación · Versión del manual: diciembre de 2026</p>
+<p>Promotor: FISEVI · Investigador principal: Ramón Morillo · Dictamen favorable CEI Sevilla Sur (SICEIA-2026-003487), protocolo v1.0</p>
+</header>
+
+<div class="box warn"><b>Cómo leer este manual</b>
+Describe lo que la aplicación hace <em>hoy</em>. Los apartados marcados <span class="pill">pendiente de validación</span> funcionan, pero su contenido (criterios, listados o reglas de puntuación) aún debe ser confirmado por el investigador principal; pueden cambiar. Todos los pacientes y capturas de ejemplo deben ser ficticios: no uses datos reales para practicar.</div>
+
+<section id="s1"><h2>1. Qué es DERMAPEX</h2>
+<p>Aplicación web para registrar a los pacientes adultos con dermatitis atópica moderada-grave incluidos en el estudio, sus visitas, su tratamiento, la estratificación de complejidad CMO-MAPEX, las intervenciones farmacéuticas y los cuestionarios de resultados reportados por el paciente. Variable principal del estudio: experiencia del paciente (IEXPAC) en la visita basal y a los 12 meses.</p>
+<h3>Cohortes</h3>
+<p>El diseño asigna la cohorte <strong>por centro</strong> (no por paciente) y la determina coordinación:</p>
+<table><tr><th>Cohorte</th><th>Qué hace el centro en la aplicación</th></tr>
+<tr><td><strong>Atención farmacéutica CMO-MAPEX</strong></td><td>Estratifica a cada paciente (nivel 1, 2 o 3), ve el resultado y el paquete mínimo del protocolo, y registra intervenciones desde el catálogo CMO.</td></tr>
+<tr><td><strong>Atención farmacéutica estándar</strong></td><td><strong>No estratifica</strong> (la pestaña no aparece y la base de datos lo impide). Registra las actividades realizadas eligiéndolas de un listado cerrado. No ve niveles CMO.</td></tr></table>
+<h3>Perfiles</h3>
+<table><tr><th>Perfil</th><th>Alcance</th></tr>
+<tr><td>Investigador</td><td>Ve y edita únicamente los pacientes de su(s) centro(s).</td></tr>
+<tr><td>Coordinación</td><td>Ve todos los centros, incluidos los resultados CMO de la cohorte estándar; puede eliminar pacientes y restablecer contraseñas de investigadores (sección 17).</td></tr></table>
+<p>El acceso lo impone el servidor, no el menú: aunque un enlace sea visible, no se mostrarán datos de otros centros.</p>
+</section>
+
+<section id="s2"><h2>2. Acceso y contraseña</h2>
+<h3>Primer acceso</h3>
+<ol class="steps">
+<li>Coordinación te crea la cuenta y te comunica una contraseña temporal (o recibes un enlace de invitación por correo).</li>
+<li>Entra en la portada, pulsa <strong>Acceso profesional</strong> e introduce correo y contraseña.</li>
+<li>Con una contraseña temporal, la aplicación te obliga a crear una propia (<strong>mínimo 10 caracteres</strong>) antes de continuar.</li>
+</ol>
+<h3>He olvidado la contraseña</h3>
+<p>En el formulario de acceso, usa la opción de restablecer contraseña con tu correo: si corresponde a una cuenta del estudio, recibirás un enlace para crear una nueva (el mensaje es el mismo exista o no la cuenta). Si no llega el correo, pide a coordinación que te genere una contraseña temporal.</p>
+<h3>«Cuenta sin acceso a DERMAPEX»</h3>
+<p>Tu cuenta es válida pero no está autorizada en este estudio. Pide a coordinación que habilite tu acceso.</p>
+<h3>Salir</h3>
+<p>Botón <strong>Cerrar sesión</strong> (arriba a la derecha). Ciérrala siempre en equipos compartidos.</p>
+</section>
+
+<section id="s3"><h2>3. Mapa de la aplicación</h2>
+<table><tr><th>Menú superior</th><th>Para qué sirve</th></tr>
+<tr><td>Dashboard</td><td>Indicadores de la cohorte, seguimiento, actividad y calidad de datos.</td></tr>
+<tr><td>Pacientes</td><td>Listado y búsqueda por código; acceso a la ficha.</td></tr>
+<tr><td>Nuevo paciente</td><td>Alta de inclusión.</td></tr>
+<tr><td>Agenda</td><td>Calendario mensual, creación de citas y listado imprimible de seguimiento.</td></tr>
+<tr><td>Exportación</td><td>Descarga del paquete de investigación (ZIP).</td></tr>
+<tr><td>Proyecto</td><td>Datos institucionales: título, promotor, investigador principal, dictamen y versiones.</td></tr>
+<tr><td>Administración de usuarios</td><td>Solo visible para coordinación.</td></tr></table>
+<p>Dentro de cada visita aparecen pestañas: <strong>Estratificación CMO</strong> (solo cohorte CMO) · <strong>Medicación</strong> · <strong>Intervenciones</strong> · <strong>Cuestionarios</strong> · <strong>Documentos</strong> · <strong>Informes</strong>. Una barra superior recuerda en todo momento el paciente, la visita y el nivel actual.</p>
+</section>
+
+<section id="s4"><h2>4. Flujo de trabajo resumido</h2>
+<ol class="steps">
+<li><strong>Incluir</strong> al paciente (tras consentimiento informado): <em>Nuevo paciente</em>.</li>
+<li><strong>Crear la visita basal</strong> desde la ficha (<em>Nueva visita</em>).</li>
+<li><strong>Estratificar</strong> (solo centros CMO): responder las variables y guardar.</li>
+<li><strong>Registrar la medicación</strong> vigente de la visita.</li>
+<li><strong>Registrar intervenciones</strong> (CMO: catálogo; estándar: listado de actividades).</li>
+<li><strong>Cumplimentar los cuestionarios</strong> en las visitas basal y mes 12.</li>
+<li><strong>Adjuntar documentos</strong> PDF si procede y <strong>descargar informes</strong> si se necesitan.</li>
+<li><strong>Seguimiento:</strong> visitas de mes 3, 6, 9 y 12 y las extraordinarias que surjan; reestratificar ante cambios (centros CMO).</li>
+</ol>
+</section>
+
+<section id="s5"><h2>5. Alta de paciente</h2>
+<p>Menú <strong>Nuevo paciente</strong>. Campos obligatorios marcados con *.</p>
+<table><tr><th>Campo</th><th>Indicaciones</th></tr>
+<tr><td>Centro *</td><td>Solo aparecen tus centros. Si uno figura «sin número de estudio», no puedes usarlo: avisa a coordinación.</td></tr>
+<tr><td>Código de estudio</td><td>Lo asigna la base de datos al guardar: <code>DPX-&lt;n.º de centro&gt;-NNNN</code>, correlativo por centro. No se escribe a mano.</td></tr>
+<tr><td>Fecha de inclusión / screening</td><td>Fechas del estudio.</td></tr>
+<tr><td>Fecha de nacimiento</td><td>Solo sirve para calcular la edad al incluir. <strong>No se envía ni se guarda.</strong></td></tr>
+<tr><td>Edad en la inclusión</td><td>Se calcula sola si hay fecha de nacimiento e inclusión; puedes teclearla directamente (mínimo 18).</td></tr>
+<tr><td>Sexo *</td><td>Varón, mujer, otro o desconocido. Se usa para precargar la variable «sexo femenino» del modelo CMO (revísala siempre).</td></tr>
+<tr><td>Consentimiento firmado</td><td>Marca la casilla solo si el consentimiento está firmado; figura en la ficha.</td></tr></table>
+<div class="box warn"><b>No introduzcas datos identificativos</b>No escribas nombre, iniciales, NHC, teléfono ni otro dato identificativo en ningún campo, nota u observación. La correspondencia código-paciente se custodia fuera de la aplicación según el protocolo.</div>
+</section>
+
+<section id="s6"><h2>6. Ficha del paciente</h2>
+<p>Se abre al guardar el alta o desde <em>Pacientes</em> (el listado muestra el último nivel CMO guardado y permite buscar por código).</p>
+<ul>
+<li><strong>Cabecera:</strong> código, sexo, edad, nivel CMO actual (solo cohorte CMO y coordinación), última visita, estado de seguimiento, centro, cohorte y consentimiento. Estado de seguimiento: «Seguimiento activo», «Sin seguimiento &gt;90 días» (la última visita <em>realizada</em> es anterior a 90 días) o «Sin visitas realizadas».</li>
+<li><strong>Botones:</strong> Nueva visita · Estratificar última visita (centros CMO) · Agenda del paciente.</li>
+<li><strong>Aviso amarillo</strong> «Faltan cuestionarios obligatorios…»: hay visitas basal o final con cuestionarios sin completar (sección 11).</li>
+<li><strong>Longitudinalidad de visitas:</strong> tabla con tipo, fecha, estado (se puede cambiar ahí mismo), puntuación y nivel CMO, estado de cuestionarios, nº de intervenciones y enlaces directos a cada pestaña.</li>
+<li><strong>Historial de estratificaciones</strong> y <strong>Evolución CMO</strong> (mayor puntuación = mayor complejidad), <strong>resumen de cuestionarios</strong>, <strong>resumen de intervenciones</strong> y <strong>medicación activa</strong>.</li>
+</ul>
+<p>Eliminar un paciente solo está permitido a coordinación; si un investigador lo intenta, el servidor lo rechazará. Si has dado de alta un paciente por error, avisa a coordinación.</p>
+</section>
+
+<section id="s7"><h2>7. Visitas</h2>
+<h3>Crear una visita</h3>
+<p>Ficha → <strong>Nueva visita</strong>. Elige tipo, fecha programada, fecha de realización (si ya se hizo), estado y notas. Al guardar se abre la evaluación de la visita.</p>
+<table><tr><th>Tipo</th><th>Observaciones</th></tr>
+<tr><td>Basal · Mes 3 · Mes 6 · Mes 9 · Mes 12</td><td>Calendario del estudio. <strong>Solo puede existir una visita no cancelada de cada tipo por paciente.</strong> Para repetirla, cancela primero la anterior o reprográmala.</td></tr>
+<tr><td>Extraordinaria</td><td>Puede repetirse; indica el motivo.</td></tr></table>
+<p>Estados: <strong>Programada</strong>, <strong>Completada</strong>, <strong>Cancelada</strong>. Al abrir una visita existente los datos se muestran bloqueados: pulsa <em>Editar visita</em> para modificarlos y <em>Guardar cambios</em>.</p>
+<div class="box info"><b>Fecha programada y fecha de visita</b>La fecha de visita es la de realización. Una visita programada con fecha anterior a hoy y sin realizar figura en la agenda como «Programada vencida».</div>
+<p><span class="pill">pendiente de validación</span> Las ventanas de visita y el calendario definitivo siguen pendientes del protocolo; la aplicación no bloquea visitas fuera de ventana.</p>
+</section>
+
+<section id="s8"><h2>8. Estratificación CMO (solo centros de la cohorte CMO)</h2>
+<p>Pestaña <strong>Estratificación CMO</strong> de la visita. Se puede estratificar en cualquier visita, indicando el motivo.</p>
+<ol class="steps">
+<li>Selecciona el <strong>motivo</strong> (obligatorio): Basal · Visita 6 meses · Visita 12 meses · Cambio de tratamiento · Cambio clínico · Necesidad detectada.</li>
+<li>Responde <strong>cada variable</strong>: <em>Sí</em>, <em>No</em> o <em>Desconocido</em>. Nada se da por «No» por defecto; el botón de guardar no se activa hasta responder todas y elegir el motivo (el contador indica cuántas faltan).</li>
+<li>Despliega <em>Criterio operativo</em> en cada variable si dudas de su definición.</li>
+<li>Revisa la <strong>vista previa</strong> (se recalcula al contestar) y pulsa <strong>Guardar estratificación</strong>.</li>
+</ol>
+<h3>Qué debes saber</h3>
+<ul>
+<li>El <strong>grupo de edad</strong> se deriva de la ficha y no se edita; si no hay edad, queda como desconocido.</li>
+<li>«Sexo femenino» se precarga desde la ficha: <strong>compruébalo</strong>.</li>
+<li>«Desconocido» puntúa 0 y marca el resultado como <strong>incompleto</strong>; puede infraestimar la complejidad. Se puede guardar, pero conviene reducir los desconocidos.</li>
+<li>«Requisitos especiales de conservación» es informativa: <strong>no puntúa</strong>.</li>
+<li>Guardar de nuevo en la misma visita <strong>sustituye</strong> el registro anterior; el valor previo queda en la auditoría. Para reflejar un cambio clínico posterior, crea o usa otra visita con su motivo.</li>
+</ul>
+<h3>Niveles</h3>
+<table><tr><th>Nivel</th><th>Criterio</th><th>Paquete mínimo del protocolo (resumen)</th></tr>
+<tr><td>Nivel 1 · mayor complejidad</td><td>≥31 puntos, <strong>o</strong> embarazo / deseo gestacional (regla especial, sea cual sea la puntuación)</td><td>Seguimiento intensivo, entrevista motivacional, plan individualizado, educación reforzada, telefarmacia programada…</td></tr>
+<tr><td>Nivel 2 · intermedia</td><td>18–30 puntos</td><td>Seguimiento reforzado, revisión de adherencia y seguridad, refuerzo educativo, seguimiento mixto…</td></tr>
+<tr><td>Nivel 3 · menor complejidad</td><td>≤17 puntos</td><td>Seguimiento estándar protocolizado, educación básica, canal de contacto, reestratificar ante cambios.</td></tr></table>
+<p>Tras guardar se muestra puntuación, desglose por bloque, variables que puntúan y el paquete mínimo completo, con un enlace a <em>Registrar intervenciones</em>. El nivel 1 no es «peor» ni el 3 «mejor» como juicio clínico: expresan complejidad y prioridad de seguimiento.</p>
+<p><span class="pill">pendiente de validación</span> Las decisiones de implementación D1–D8 (datos ausentes, medicamento reciente, motivos de estratificación, etc.) están pendientes de validación por el investigador principal; el modelo procede de la fuente CMO para inmunomediadas, subtipo dermatológico. Si algún criterio operativo no se ajusta a tu consulta, comunícalo a coordinación en lugar de adaptarlo por tu cuenta.</p>
+<div class="box info"><b>Centros de la cohorte estándar</b>La pestaña no existe y, si se accede a su dirección, redirige a Intervenciones. No es un error.</div>
+</section>
+
+<section id="s9"><h2>9. Medicación</h2>
+<p>Pestaña <strong>Medicación</strong>. Se precarga el tratamiento activo del paciente (heredado de visitas anteriores) y los cambios quedan vinculados a la visita (nuevo, modificado, suspendido, sin cambios).</p>
+<ol class="steps">
+<li><strong>Añadir un fármaco:</strong> escribe al menos 3 caracteres (nombre comercial, principio activo o código nacional) en <em>Buscar en catálogo externo (CIMA)</em>, elige el resultado en <em>Importar medicamento externo</em>.</li>
+<li>Si no aparece en CIMA, usa el alta en el <strong>catálogo interno</strong> (botón bajo el buscador) tras comprobar que no existe ya.</li>
+<li>Completa dosis, frecuencia, vía, indicación, fecha de inicio y notas. Los avisos con ⚠ indican valores fuera de las sugerencias (se admiten como texto libre) o incoherencias; revísalos.</li>
+<li>Para <strong>suspender</strong> un tratamiento, usa el botón de la fila.</li>
+<li>Pulsa <strong>Guardar cambios de medicación</strong>. Sin guardar, no se registra nada.</li>
+</ol>
+</section>
+
+<section id="s10"><h2>10. Intervenciones</h2>
+<h3>Cohorte CMO</h3>
+<p>Muestra el nivel vigente y su paquete mínimo. En <em>Nueva intervención</em>: elige la tarjeta del catálogo (por defecto solo las recomendadas para el nivel; marca <em>Ver todas</em> para el catálogo completo, 20 tarjetas), o <em>Otra intervención (texto libre)</em>. El pilar CMO (Capacidad, Motivación, Oportunidad) se rellena con la tarjeta. Añade <em>Resultado</em> y <em>Notas</em> si procede y guarda. Puedes corregir una intervención con <em>Editar intervención</em>. Registrar una intervención significa que se ha realizado.</p>
+<h3>Cohorte estándar</h3>
+<p>Selecciona de una en una las <strong>actividades realizadas</strong> del listado cerrado (seguimiento, educación, coordinación); no hay texto libre. Reglas: cada actividad una sola vez por visita; si no se hizo ninguna, elige <strong>«Sin intervención en esta visita»</strong>, que es excluyente con las demás. Una visita sin registro aparece como «sin registro» en los datos, distinta de «sin intervención».</p>
+<p><span class="pill">pendiente de validación</span> El catálogo CMO es un borrador literal de la fuente y el listado de la cohorte estándar es una propuesta; ambos pueden actualizarse.</p>
+</section>
+
+<section id="s11"><h2>11. Cuestionarios</h2>
+<p>Pestaña <strong>Cuestionarios</strong>. Solo se activan en las visitas <strong>basal</strong> y <strong>mes 12</strong>; en las demás aparece un aviso informativo. Deben cumplimentarse en ambas cohortes y los responde el paciente (con ayuda del profesional si es necesario).</p>
+<table><tr><th>Instrumento</th><th>Notas de uso</th></tr>
+<tr><td>IEXPAC (variable principal)</td><td>Últimos 6 meses. Ítems 1–11 obligatorios; 12–15 solo si aplican (si no, «No aplica»).</td></tr>
+<tr><td>DLQI</td><td>Últimos 7 días, 10 ítems. Usa «Sin relación» cuando la situación no aplique.</td></tr>
+<tr><td>EVASAF</td><td>Satisfacción con la atención farmacéutica, 10 ítems.</td></tr>
+<tr><td>POEM</td><td>7 ítems, última semana, 0–4. El total (0–28) solo se calcula con los 7 contestados; puedes guardar incompleto como borrador, pero contará como pendiente.</td></tr>
+<tr><td>NRS de prurito</td><td>Peor picor en las últimas 24 h, 0–10. «Sin registrar» no equivale a 0.</td></tr>
+<tr><td>Morisky-Green, EQ-5D-5L</td><td>Obligatorios en la ficha.</td></tr>
+<tr><td>PAM-10</td><td>Disponible, no obligatorio.</td></tr></table>
+<p>Pulsa <strong>Guardar cuestionarios</strong> al terminar. El aviso amarillo de la ficha desaparece cuando los obligatorios de la visita están completos.</p>
+<p><span class="pill">pendiente de validación</span> Licencias de uso de DLQI, POEM y NRS por confirmar; las reglas de puntuación de IEXPAC, EVASAF, Morisky-Green, EQ-5D-5L y PAM-10 son provisionales hasta contrastarlas con los manuales oficiales. Se guardan las respuestas individuales, por lo que podrán recalcularse.</p>
+</section>
+
+<section id="s12"><h2>12. Documentos</h2>
+<p>Pestaña <strong>Documentos</strong>: adjunta <strong>archivos PDF</strong> (máximo <strong>6 MB</strong> cada uno) a la visita, indicando su tipo: laboratorio, ECG, alta hospitalaria, informe de especialista, prueba de imagen, MAPA, receta u otro. Desde la tabla puedes consultarlos y eliminarlos.</p>
+<div class="box warn"><b>Cuidado</b>Los PDF suelen contener datos identificativos. Adjunta solo lo estrictamente necesario y siguiendo lo que permita el protocolo; anonimiza el documento antes si procede. La exportación de investigación incluye únicamente los metadatos de los documentos, no su contenido.</div>
+</section>
+
+<section id="s13"><h2>13. Informes PDF</h2>
+<p>Pestaña <strong>Informes</strong>: <em>Descargar informe paciente (PDF)</em> e <em>Descargar informe médico (PDF)</em>. Se generan en tu navegador. Si falta algún dato, un aviso lista los campos no disponibles. En centros de la cohorte estándar los informes no incluyen resultados CMO. <span class="pill">pendiente de validación</span> El contenido definitivo de los informes y las recomendaciones está pendiente de aprobación.</p>
+</section>
+
+<section id="s14"><h2>14. Agenda</h2>
+<ul>
+<li><strong>Calendario mensual</strong> con ‹ › para cambiar de mes; pulsa un día para ver sus citas (<em>Hoy</em> vuelve al día actual).</li>
+<li><strong>Filtros:</strong> por paciente, por periodo (mes visible o todo el seguimiento) y por estado.</li>
+<li><strong>Crear cita para el día seleccionado:</strong> elige paciente y tipo (se sugiere el siguiente según sus visitas). Se crea una visita programada. Si el paciente ya tiene una visita no cancelada de ese tipo, el botón se bloquea.</li>
+<li><strong>Listado de seguimiento</strong> bajo el calendario, con botón de imprimir. Las visitas sin fecha no salen en el calendario (se cuenta cuántas hay).</li>
+</ul>
+</section>
+
+<section id="s15"><h2>15. Dashboard</h2>
+<p>Cohorte (pacientes, edad media, sexo, distribución por nivel CMO), seguimiento por punto temporal, actividad farmacéutica, próximas visitas, últimas visitas e intervenciones recientes, y <strong>calidad de datos</strong> (pacientes sin estratificación basal, visitas sin puntuación o sin intervenciones, pacientes de nivel 1 sin intervención). Úsalo para detectar pendientes en tu centro. <span class="pill">pendiente de validación</span> Aviso en pantalla: parte de los indicadores proceden de la infraestructura genérica y los indicadores definitivos del estudio aún no están definidos; interprétalos como seguimiento operativo, no como resultados del estudio.</p>
+</section>
+
+<section id="s16"><h2>16. Exportación de datos</h2>
+<ol class="steps">
+<li>Menú <strong>Exportación</strong>.</li>
+<li>Elige el formato de los CSV: <strong>Estándar</strong> (coma, decimal punto; SPSS, R, Stata, Python; recomendado) o <strong>Excel España</strong> (punto y coma, decimal coma).</li>
+<li>Pulsa <strong>Exportar y descargar</strong> y espera. Se descarga un ZIP.</li>
+<li>Revisa el <strong>control de integridad</strong> que aparece (registros en la base frente a exportados). Si indica errores o valores a revisar, consulta el fichero de incidencias antes de analizar.</li>
+</ol>
+<ul>
+<li>Alcance: investigador, su(s) centro(s); coordinación, todos.</li>
+<li>Si falta una sola fila o alguien modifica datos durante la lectura, la exportación se cancela y no se descarga nada: repítela sin que haya registros en curso.</li>
+<li>El ZIP incluye datos en bruto, formatos longitudinal y transversal, respuestas por ítem, diccionario de variables, sintaxis SPSS, Excel y un manifiesto con huellas SHA-256. Celda vacía = dato ausente (nunca 0).</li>
+<li>Los identificadores están seudonimizados, pero las fechas exactas, el centro y los textos libres pueden ser cuasiidentificadores: <strong>custodia el fichero según el plan de protección de datos</strong>. La descarga no queda registrada en la auditoría.</li>
+</ul>
+<p>Guía técnica completa para análisis: <code>docs/audit/DERMAPEX_EXPORTACION_GUIA.md</code> en el repositorio.</p>
+</section>
+
+<section id="s17"><h2>17. Para coordinación</h2>
+<ul>
+<li><strong>Cohorte de cada centro:</strong> debe estar asignada antes de incluir pacientes; sin ella, no se puede estratificar ni registrar intervenciones.</li>
+<li><strong>Alta de centros y usuarios:</strong> se realiza por el procedimiento administrativo descrito en <code>docs/DERMAPEX_DATABASE_SETUP.md</code>.</li>
+<li><strong>Restablecer contraseña</strong> (menú <em>Administración de usuarios</em>): comprueba la identidad de la persona por un canal independiente de la aplicación y de su correo, selecciona al investigador, confirma la verificación y genera la contraseña temporal. Se muestra <strong>una sola vez</strong>, se entrega por ese mismo canal (no por correo) y se cierran las sesiones abiertas de la cuenta. El usuario deberá fijar una propia al entrar. Los centros, permisos y registros no se modifican.</li>
+<li>Eliminar pacientes erróneos y consultar resultados CMO de la cohorte estándar.</li>
+</ul>
+</section>
+
+<section id="s18"><h2>18. Protección de datos y buenas prácticas</h2>
+<ul>
+<li>Solo datos seudonimizados: código de estudio, sin nombre, iniciales, NHC ni contacto; tampoco en notas, motivos de visita, «otra intervención» o nombres de archivo.</li>
+<li>Cuenta personal e intransferible; no compartas contraseñas y cierra sesión al terminar.</li>
+<li>Registra los datos en el momento de la visita o lo antes posible; guarda cada pestaña antes de salir de ella.</li>
+<li>Las modificaciones quedan registradas en una auditoría interna.</li>
+<li>Si sospechas un acceso indebido o un dato identificativo introducido por error, avisa de inmediato a coordinación.</li>
+</ul>
+</section>
+
+<section id="s19"><h2>19. Problemas frecuentes</h2>
+<table><tr><th>Situación</th><th>Qué hacer</th></tr>
+<tr><td>No puedo elegir mi centro al dar de alta un paciente</td><td>No tienes centro asignado, o el centro no tiene número de estudio: coordinación.</td></tr>
+<tr><td>No aparece la pestaña de estratificación</td><td>Tu centro es de la cohorte estándar (comportamiento previsto).</td></tr>
+<tr><td>«Centro sin cohorte asignada»</td><td>Coordinación debe asignar la cohorte del centro.</td></tr>
+<tr><td>No me deja crear una visita de un tipo</td><td>Ya existe una no cancelada de ese tipo: ábrela, reprográmala o cancélala.</td></tr>
+<tr><td>El botón Guardar estratificación está desactivado</td><td>Falta el motivo o alguna variable por responder (mira el contador).</td></tr>
+<tr><td>Aviso «Faltan cuestionarios obligatorios»</td><td>Completa los de la visita basal/mes 12; POEM requiere los 7 ítems y la NRS un valor.</td></tr>
+<tr><td>No encuentro un fármaco en CIMA</td><td>Prueba con el principio activo o el código nacional; si no existe, alta en catálogo interno.</td></tr>
+<tr><td>El PDF no se sube</td><td>Debe ser PDF y pesar menos de 6 MB.</td></tr>
+<tr><td>La exportación se cancela</td><td>Hubo cambios durante la lectura o falló una comprobación: repítela.</td></tr>
+<tr><td>Enlace del correo caducado</td><td>Solicita uno nuevo desde el acceso o pide una contraseña temporal.</td></tr></table>
+<p>Para cualquier otra incidencia, contacta con coordinación indicando el código de estudio (nunca datos identificativos), la pantalla y el mensaje mostrado.</p>
+</section>
+
+<section id="s20"><h2>20. Aspectos pendientes de validación</h2>
+<p>Para transparencia, esto es lo que la aplicación ya hace pero aún no está confirmado como definitivo:</p>
+<ul>
+<li>Decisiones de implementación del motor CMO (D1–D8) y discrepancias registradas con la fuente.</li>
+<li>Contenido del catálogo de intervenciones CMO y del listado de la cohorte estándar.</li>
+<li>Reglas de puntuación provisionales de varios cuestionarios y licencias de DLQI, POEM y NRS.</li>
+<li>Calendario y ventanas de visita; indicadores definitivos del dashboard; contenido de los informes.</li>
+<li>Diccionario de datos y plan de análisis para la exportación.</li>
+</ul>
+<p>Este manual se actualizará cuando se validen estos puntos. Consulta <code>docs/DERMAPEX_NEXT_STEPS.md</code> para el estado detallado.</p>
+</section>
+<footer>DERMAPEX · Modelo CMO-MAPEX en dermatitis atópica · Estudio prospectivo multicéntrico · Manual de usuario, diciembre de 2026</footer>
+</main>
+</div>
+</body>
+</html>

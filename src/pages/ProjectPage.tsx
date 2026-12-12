@@ -54,6 +54,20 @@ export function ProjectPage() {
           </div>
         </dl>
       </section>
+
+      <section className="card" aria-labelledby="project-manual-title">
+        <h2 id="project-manual-title">Manual de usuario</h2>
+        <p>
+          Guía paso a paso para el equipo investigador y coordinación: acceso, alta de pacientes, visitas, estratificación CMO,
+          medicación, intervenciones, cuestionarios, agenda, exportación y problemas frecuentes.
+        </p>
+        <p>
+          <a className="button-link" href={`${import.meta.env.BASE_URL}manual/index.html`} target="_blank" rel="noopener noreferrer">
+            Abrir el manual de usuario
+          </a>
+        </p>
+        <p className="help-text">Se abre en una pestaña nueva y puede imprimirse o guardarse como PDF desde el navegador.</p>
+      </section>
     </div>
   );
 }
